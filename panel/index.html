@@ -26,9 +26,9 @@ $('#kop').onclick = async () => { await navigator.clipboard.writeText($('#liste'
 if (!A) { const al = (k) => JSON.parse(localStorage.getItem('deneme_' + k) || '[]').map((x) => ({ ...x, zaman: new Date(x.zaman) })); olay = al('olaylar'); post = al('epostalar'); $('#mesaj').textContent = 'Deneme hâli: yalnız bu tarayıcıdaki denemeler görünüyor.'; ciz(); }
 else {
   const V = 'https://www.gstatic.com/firebasejs/12.6.0/', [{ initializeApp }, a, f] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore-lite.js')]); const app = initializeApp(A), auth = a.getAuth(app), db = f.getFirestore(app);
-  $('#gir').onclick = () => a.signInWithPopup(auth, new a.GoogleAuthProvider()).catch(() => ($('#mesaj').textContent = 'Giriş olmadı, tekrar dene.'));
+  $('#gir').onclick = () => a.signInWithPopup(auth, new a.GoogleAuthProvider().setCustomParameters({ prompt: 'select_account' })).catch(() => ($('#mesaj').textContent = 'Giriş olmadı, tekrar dene.'));
   a.onAuthStateChanged(auth, async (u) => { $('#gir').hidden = !!u; $('#ic').hidden = true; if (!u) return ($('#mesaj').textContent = 'Sayıları görmek için giriş yap.'); $('#mesaj').textContent = 'Yükleniyor…';
-    try { const al = async (k) => (await f.getDocs(f.query(f.collection(db, k), f.orderBy('zaman', 'desc'), f.limit(5000)))).docs.map((d) => ({ ...d.data(), zaman: d.data().zaman.toDate() })); [olay, post] = await Promise.all([al('olaylar'), al('epostalar')]); $('#mesaj').textContent = olay.length === 5000 ? 'Son 5000 kayıt gösteriliyor.' : ''; ciz(); }
+    try { const al = async (k) => (await f.getDocs(f.query(f.collection(db, k), f.orderBy('zaman', 'desc'), f.limit(5000)))).docs.map((d) => ({ ...d.data(), zaman: d.data().zaman.toDate() })).filter((x) => x.kaynak !== 'deneme'); [olay, post] = await Promise.all([al('olaylar'), al('epostalar')]); $('#mesaj').textContent = olay.length === 5000 ? 'Son 5000 kayıt gösteriliyor.' : ''; ciz(); }
     catch { $('#mesaj').textContent = 'Bu hesap paneli göremez. Sahibinin hesabıyla gir.'; $('#gir').hidden = false; } });
 }
 </script></body></html>
