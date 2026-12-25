@@ -22,6 +22,8 @@
   let en = false; const tr = new Map(), T = { hata: ['E-posta adresini kontrol eder misin? Örnek: adin@gmail.com', 'Please check your email address. Example: name@gmail.com'], onay: ['Davet gönderebilmemiz için onay kutusunu işaretle.', 'Tick the box so we can send you an invitation.'], tamam: ['Tamamdır! Yeni bir deneme açılınca sana yazacağız.', 'Done! We will write to you when a test opens.'], ag: ['Gönderilemedi. İnternetini kontrol edip tekrar dene.', 'It was not sent. Check your connection and try again.'] };
   function dil(e) { en = e; document.documentElement.lang = e ? 'en' : 'tr'; document.querySelectorAll('[data-en]').forEach((n) => { if (!tr.has(n)) tr.set(n, n.textContent); n.textContent = e ? n.dataset.en : tr.get(n); }); const b = $('.dil'); b.textContent = e ? 'TR' : 'EN'; b.lang = e ? 'tr' : 'en'; b.setAttribute('aria-label', e ? 'Türkçe göster' : 'Switch to English'); $('.durum').textContent = ''; }
   $('.dil').onclick = () => dil(!en); if (!/^tr/i.test(navigator.language || 'tr')) dil(true);
+  // ---- indirme cubugu: ayar.js icinde window.INDIRME = { sayi, hedef } varsa gorunur; sayi magazalardaki gercek toplamdir ----
+  const I = window.INDIRME; if (I) { const n = (x) => x.toLocaleString('tr-TR'); $('.sayac b').textContent = n(I.sayi); $('.sayac .hedef').textContent = n(I.hedef); $('.sayac .dolu').style.width = Math.min(100, (I.sayi / I.hedef) * 100) + '%'; $('.sayac').hidden = false; }
   // ---- logo goz kirpar ----
   const logo = $('.logo'), kirp = () => { logo.classList.remove('kirp'); void logo.offsetWidth; logo.classList.add('kirp'); }; logo.onclick = kirp; if (!az) setTimeout(kirp, 900);
   // ---- erken erisim ----
