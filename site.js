@@ -13,7 +13,8 @@
   }
   const olay = (tur, oyun, magaza) => yaz('olaylar', { tur, oyun, magaza, kaynak, cihaz }).catch(() => {});
   try { if (!sessionStorage.getItem('geldi')) { sessionStorage.setItem('geldi', '1'); olay('ziyaret', '-', '-'); } } catch { olay('ziyaret', '-', '-'); }
-  document.querySelectorAll('.indir a').forEach((a) => {
+  if (kaynak === 'deneme') $('.oyna').href += '?k=deneme';
+  document.querySelectorAll('.indir a[data-oyun]').forEach((a) => {
     if (a.dataset.magaza === 'googleplay') a.href += '&referrer=' + encodeURIComponent(`utm_source=${kaynak}&utm_medium=site&utm_campaign=goocuumaa`);
     if (a.dataset.magaza === 'appstore' && A && A.appleSaglayici) a.href += `?pt=${A.appleSaglayici}&ct=${kaynak}&mt=8`;
     a.addEventListener('click', () => olay('tik', a.dataset.oyun, a.dataset.magaza));
